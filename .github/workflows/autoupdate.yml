@@ -5,11 +5,15 @@ on:
     - cron: '0 4 * * *'   # daily at 04:00 UTC
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   autoupdate:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
       - name: Install Scoop
         shell: pwsh
@@ -20,15 +24,22 @@ jobs:
       - name: Update manifests
         shell: pwsh
         run: |
-          # Scoop’s checkver.ps1 lives in the Scoop installation
           $scoopRoot = "$env:USERPROFILE\scoop\apps\scoop\current"
-          & "$scoopRoot\bin\checkver.ps1" * -Update
+          $bucketDir = (Resolve-Path ".\bucket").Path
+          Write-Host "Bucket dir: $bucketDir"
+          Get-ChildItem -Path $bucketDir -Filter *.json | ForEach-Object { Write-Host "  - $($_.Name)" }
+          & "$scoopRoot\bin\checkver.ps1" -App "*" -Dir $bucketDir -Update
 
-      - name: Commit changes
+      - name: Commit and push
         shell: pwsh
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add .
-          git diff --cached --quiet || git commit -m "Autoupdate manifests"
-          git push
+          git diff --cached --quiet
+          if ($LASTEXITCODE -ne 0) {
+            git commit -m "Autoupdate manifests"
+            git push
+          } else {
+            Write-Host "No changes to commit."
+          }
