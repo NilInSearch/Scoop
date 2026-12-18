@@ -1,0 +1,40 @@
+{
+  "version": "1.64.0",
+  "description": "Keyboard-driven navigation for the mouse: hints, grids and scrolling.",
+  "homepage": "https://github.com/y3owk1n/neru",
+  "license": "MIT",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/y3owk1n/neru/releases/download/v$version/neru-windows-amd64.zip",
+      "hash": {
+        "url": "$baseurl/neru-windows-amd64.zip.sha256"
+      }
+    },
+    "arm64": {
+      "url": "https://github.com/y3owk1n/neru/releases/download/v$version/neru-windows-arm64.zip",
+      "hash": {
+        "url": "$baseurl/neru-windows-arm64.zip.sha256"
+      }
+    }
+  },
+  "bin": "neru.exe",
+  "checkver": {
+    "github": "https://github.com/y3owk1n/neru"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/y3owk1n/neru/releases/download/v$version/neru-windows-amd64.zip",
+        "hash": {
+          "url": "$baseurl/neru-windows-amd64.zip.sha256"
+        }
+      },
+      "arm64": {
+        "url": "https://github.com/y3owk1n/neru/releases/download/v$version/neru-windows-arm64.zip",
+        "hash": {
+          "url": "$baseurl/neru-windows-arm64.zip.sha256"
+        }
+      }
+    }
+  }
+}
