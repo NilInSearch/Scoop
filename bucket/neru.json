@@ -6,15 +6,7 @@
   "architecture": {
     "64bit": {
       "url": "https://github.com/y3owk1n/neru/releases/download/v1.64.0/neru-windows-amd64.zip",
-      "hash": {
-        "url": "$baseurl/neru-windows-amd64.zip.sha256"
-      }
-    },
-    "arm64": {
-      "url": "https://github.com/y3owk1n/neru/releases/download/v1.64.0/neru-windows-arm64.zip",
-      "hash": {
-        "url": "$baseurl/neru-windows-arm64.zip.sha256"
-      }
+      "hash": "e8e03629a5b6c18617264a4a718ffc248e17e96d60744c3f0b34f9fd198737c6"
     }
   },
   "bin": "bin/neru.exe",
@@ -25,12 +17,6 @@
     "architecture": {
       "64bit": {
         "url": "https://github.com/y3owk1n/neru/releases/download/v$version/neru-windows-amd64.zip",
-        "hash": {
-          "url": "$url.sha256"
-        }
-      },
-      "arm64": {
-        "url": "https://github.com/y3owk1n/neru/releases/download/v$version/neru-windows-arm64.zip",
         "hash": {
           "url": "$url.sha256"
         }
